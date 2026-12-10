@@ -5,42 +5,46 @@ import ProjectList from './components/ProjectList'
 import Headers from './components/Header'
 
 
-export const projects =[
+const projects =[
   {
   id: 1,
-  title: "Project 1",
-  description: "Description for Project 1",
-  image: "/path/to/image1.jpg"
+  title: "Spotify",
+  description: "An app that allows users to search for songs, albums, and artists, and create playlists.",
+  image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSq5bzBSykcjYD7QCfin81BkQdpcWTDH4TJdFnEiVwMg&s"
   },
   {
     id: 2,
-    title: "Project 2",
-    description: "Description for Project 2",
-    image: "/path/to/image2.jpg"
+    title: "Netflix",
+    description: "An app that allows users to browse and watch movies and TV shows.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8b8RDCqAbp7_cmIaw3INHbyJpNfcVjVg0x6Ljo7uW3g&s=10"
   },{
     id: 3,
-    title: "Project 3",
-    description: "Description for Project 3",
-    image: "/path/to/image3.jpg"
+    title: "amazon",
+    description: "An e-commerce platform for buying and selling products.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzclP2QxHc1EGkSRa_4ActD5NXt4F-1p07l7XVYYAHXA&s=10"
   },
   {
     id: 4,
-    title: "Project 4",
-    description: "Description for Project 4",
-    image: "/path/to/image4.jpg"
+    title: "Youtube",
+    description: "An app for watching videos.",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRw9kfUBavQCgjyRpGvCzl807G-WGi-aAWUhpaHN8q06A&s=10"
   }
 ]
-function App({setProjects}) {
+function App() {
+  const [projectItems, setProjectItems] = useState(projects);
 
-function addProject(newProject) {
-  setProjects([...projects, newProject]);
-}
+  function addProject(newProject) {
+    setProjectItems((currentProjects) => [
+      ...currentProjects,newProject
+       
+    ]);
+  }
 
   return (
     <div className="App">
         <Headers />
         <ProjectForm addProject={addProject} />
-        <ProjectList projects={projects} />
+        <ProjectList projects={projectItems} />
     </div>
 
       )
