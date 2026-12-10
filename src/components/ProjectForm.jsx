@@ -1,23 +1,23 @@
 import React from "react";
-import { useState } from "react";   
-import './App.css'  
-import App from './App.jsx'
+import { useState,useEffect } from "react";   
 import {useRef} from 'react'
 
 
 export default function ProjectForm({ addProject }) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [image, setImage] = useState("");
-  const formRef = useRef(null);
 
   const newProject = {
     title,
     description,
     image
-  };
+  }
 
-  const handleSubmit = (e) => {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [image, setImage] = useState("");
+  const formRef = useRef(null);
+
+
+  function handleSubmit (e) {
     e.preventDefault();
     addProject(newProject);
 
@@ -36,19 +36,20 @@ export default function ProjectForm({ addProject }) {
         type="text"
         placeholder="Project Title"
         ref={formRef}
-        value={title}
+        value={newProject.title}
         onChange={(e) => setTitle(e.target.value)}
       />
-      <input
-        type="text"
+      <textarea
+        name="description"
+        rows="4"
         placeholder="Project Description"
-        value={description}
+        value={newProject.description}
         onChange={(e) => setDescription(e.target.value)}
       />
       <input
         type="text"
         placeholder="Project Image URL"
-        value={image}
+        value={newProject.image}
         onChange={(e) => setImage(e.target.value)}
       />
       <button type="submit">Add Project</button>

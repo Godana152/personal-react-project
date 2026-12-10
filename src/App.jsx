@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import ProjectForm from './components/ProjectForm'
 import ProjectList from './components/ProjectList'
-import Headers from './components/Headers'
+import Headers from './components/Header'
 
 
 export const projects =[
@@ -40,7 +40,7 @@ function addProject(newProject) {
     <div className="App">
         <Headers />
         <ProjectForm addProject={addProject} />
-        <ProjectList/>
+        <ProjectList projects={projects} />
     </div>
 
       )
