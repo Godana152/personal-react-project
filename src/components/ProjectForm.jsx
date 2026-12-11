@@ -1,6 +1,6 @@
-import React from "react";
 import { useState,useEffect } from "react";   
 import {useRef, useId} from 'react'
+import "../styles/form.css";
 
 
 export default function ProjectForm({ addProject }) {
@@ -9,7 +9,6 @@ export default function ProjectForm({ addProject }) {
   const [description, setDescription] = useState("");
   const [image, setImage] = useState("");
   const formRef = useRef(null);
-  const inputId = useId()
 
   const titleId = useId();
   const descriptionId = useId();

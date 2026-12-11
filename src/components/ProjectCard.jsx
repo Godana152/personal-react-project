@@ -1,4 +1,4 @@
-import React from "react";
+import "../styles/projectCard.css";
 
 export default function ProjectCard({ project }) {
   return (

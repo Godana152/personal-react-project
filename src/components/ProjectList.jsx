@@ -1,4 +1,5 @@
 import ProjectCard from "./ProjectCard";
+import "../styles/projectList.css";
 
 export default function ProjectList({ projects }) {
     return (
